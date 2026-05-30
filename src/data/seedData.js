@@ -1,0 +1,50 @@
+const now = new Date().toISOString()
+
+export const seedData = {
+  users: [
+    { id: 'u-admin', name: 'Ana Martínez', email: 'ana@restaurante.local', role: 'Administrador' },
+    { id: 'u-cocina', name: 'Luis Herrera', email: 'luis@restaurante.local', role: 'Cocina' },
+    { id: 'u-salon', name: 'María Torres', email: 'maria@restaurante.local', role: 'Salón' },
+    { id: 'u-chef', name: 'Carlos Vega', email: 'carlos@restaurante.local', role: 'Cocina' },
+    { id: 'u-capitan', name: 'Sofía Ruiz', email: 'sofia@restaurante.local', role: 'Salón' },
+  ],
+  products: [
+    { id: 'p-001', name: 'Pechuga de pollo', category: 'Proteínas', area: 'Cocina', current_stock: 14, unit: 'kg', min_stock: 10, created_at: now },
+    { id: 'p-002', name: 'Arrachera', category: 'Proteínas', area: 'Cocina', current_stock: 6, unit: 'kg', min_stock: 8, created_at: now },
+    { id: 'p-003', name: 'Jitomate', category: 'Verduras', area: 'Cocina', current_stock: 12, unit: 'kg', min_stock: 12, created_at: now },
+    { id: 'p-004', name: 'Cebolla blanca', category: 'Verduras', area: 'Cocina', current_stock: 18, unit: 'kg', min_stock: 10, created_at: now },
+    { id: 'p-005', name: 'Arroz', category: 'Abarrotes', area: 'Cocina', current_stock: 22, unit: 'kg', min_stock: 15, created_at: now },
+    { id: 'p-006', name: 'Aceite vegetal', category: 'Abarrotes', area: 'Cocina', current_stock: 7, unit: 'litros', min_stock: 10, created_at: now },
+    { id: 'p-007', name: 'Agua mineral', category: 'Bebidas', area: 'Cocina', current_stock: 5, unit: 'cajas', min_stock: 4, created_at: now },
+    { id: 'p-008', name: 'Salsa verde', category: 'Salsas', area: 'Cocina', current_stock: 9, unit: 'litros', min_stock: 6, created_at: now },
+    { id: 'p-009', name: 'Servilletas', category: 'Desechables', area: 'Salón', current_stock: 3, unit: 'cajas', min_stock: 5, created_at: now },
+    { id: 'p-010', name: 'Popotes', category: 'Desechables', area: 'Salón', current_stock: 7, unit: 'cajas', min_stock: 4, created_at: now },
+    { id: 'p-011', name: 'Limpiador multiusos', category: 'Limpieza', area: 'Salón', current_stock: 8, unit: 'litros', min_stock: 6, created_at: now },
+    { id: 'p-012', name: 'Rollos térmicos', category: 'Papelería', area: 'Salón', current_stock: 9, unit: 'piezas', min_stock: 10, created_at: now },
+    { id: 'p-013', name: 'Mandiles', category: 'Uniformes', area: 'Salón', current_stock: 12, unit: 'piezas', min_stock: 6, created_at: now },
+    { id: 'p-014', name: 'Copas de vino', category: 'Cristalería', area: 'Salón', current_stock: 32, unit: 'piezas', min_stock: 24, created_at: now },
+  ],
+  inventory_movements: [
+    { id: 'm-001', product_id: 'p-002', type: 'salida', quantity: 2, comment: 'Servicio del día', created_by: 'u-cocina', created_at: now },
+    { id: 'm-002', product_id: 'p-009', type: 'salida', quantity: 1, comment: 'Reposición de estación', created_by: 'u-salon', created_at: now },
+  ],
+  requisitions: [
+    { id: 'r-001', folio: 'REQ-0001', date: '2026-05-28', area: 'Cocina', product_name: 'Arrachera', quantity: 10, unit: 'kg', priority: 'Alta', comment: 'Stock bajo para fin de semana', status: 'Pendiente', requested_by: 'u-cocina', created_at: now },
+    { id: 'r-002', folio: 'REQ-0002', date: '2026-05-28', area: 'Salón', product_name: 'Servilletas', quantity: 8, unit: 'cajas', priority: 'Alta', comment: 'Quedan pocas cajas', status: 'Pendiente', requested_by: 'u-salon', created_at: now },
+    { id: 'r-003', folio: 'REQ-0003', date: '2026-05-27', area: 'Cocina', product_name: 'Aceite vegetal', quantity: 12, unit: 'litros', priority: 'Media', comment: 'Para producción', status: 'Aprobada', requested_by: 'u-chef', created_at: now },
+    { id: 'r-004', folio: 'REQ-0004', date: '2026-05-27', area: 'Salón', product_name: 'Rollos térmicos', quantity: 20, unit: 'piezas', priority: 'Media', comment: 'Caja registradora', status: 'Entregada', requested_by: 'u-capitan', created_at: now },
+    { id: 'r-005', folio: 'REQ-0005', date: '2026-05-26', area: 'Cocina', product_name: 'Jitomate', quantity: 15, unit: 'kg', priority: 'Baja', comment: 'Revisión semanal', status: 'Rechazada', requested_by: 'u-cocina', created_at: now },
+  ],
+  activities: [
+    { id: 'a-001', area: 'Cocina', shift_type: 'Apertura', title: 'Encender equipos', responsible_user_id: 'u-cocina', due_date: '2026-05-28', due_time: '08:00', status: 'Completada', comment: '', created_at: now },
+    { id: 'a-002', area: 'Cocina', shift_type: 'Apertura', title: 'Revisar refrigeradores', responsible_user_id: 'u-chef', due_date: '2026-05-28', due_time: '08:15', status: 'Pendiente', comment: 'Registrar temperatura', created_at: now },
+    { id: 'a-003', area: 'Cocina', shift_type: 'Operación', title: 'Producción del día', responsible_user_id: 'u-chef', due_date: '2026-05-28', due_time: '11:00', status: 'En proceso', comment: '', created_at: now },
+    { id: 'a-004', area: 'Cocina', shift_type: 'Operación', title: 'Recepción de mercancía', responsible_user_id: 'u-cocina', due_date: '2026-05-28', due_time: '12:30', status: 'Pendiente', comment: '', created_at: now },
+    { id: 'a-005', area: 'Cocina', shift_type: 'Cierre', title: 'Apagar equipos', responsible_user_id: 'u-cocina', due_date: '2026-05-28', due_time: '23:00', status: 'Pendiente', comment: '', created_at: now },
+    { id: 'a-006', area: 'Salón', shift_type: 'Apertura', title: 'Montar mesas', responsible_user_id: 'u-salon', due_date: '2026-05-28', due_time: '09:00', status: 'Completada', comment: '', created_at: now },
+    { id: 'a-007', area: 'Salón', shift_type: 'Apertura', title: 'Revisar baños', responsible_user_id: 'u-capitan', due_date: '2026-05-28', due_time: '09:15', status: 'Pendiente', comment: '', created_at: now },
+    { id: 'a-008', area: 'Salón', shift_type: 'Operación', title: 'Reposición de servilletas', responsible_user_id: 'u-salon', due_date: '2026-05-28', due_time: '14:00', status: 'Pendiente', comment: 'Prioridad alta', created_at: now },
+    { id: 'a-009', area: 'Salón', shift_type: 'Operación', title: 'Verificar mesas disponibles', responsible_user_id: 'u-capitan', due_date: '2026-05-28', due_time: '18:00', status: 'En proceso', comment: '', created_at: now },
+    { id: 'a-010', area: 'Salón', shift_type: 'Cierre', title: 'Apagar luces/equipos de salón', responsible_user_id: 'u-salon', due_date: '2026-05-28', due_time: '23:30', status: 'Pendiente', comment: '', created_at: now },
+  ],
+}
