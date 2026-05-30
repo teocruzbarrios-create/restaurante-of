@@ -1,6 +1,6 @@
-# Operacion Restaurante MVP
+# restaurante-of
 
-App web sencilla para la operacion diaria de restaurantes. Incluye requisiciones, inventario, actividades por area, usuarios y selector de rol para probar permisos.
+MVP web para la operacion diaria de restaurante XUVA'. Incluye requisiciones, inventario, actividades por area, usuarios y acceso simple de administrador.
 
 ## Stack
 
@@ -26,13 +26,14 @@ npm run build
 npm run preview
 ```
 
-## Usuarios
+## Acceso
 
-Entra al modulo `Usuarios` como `Administrador` para crear o editar usuarios. Los roles disponibles son:
+La app inicia como `Trabajador`, con permisos para operar estados y movimientos.
 
-- Administrador
-- Cocina
-- Salon
+Para entrar como administrador:
+
+- Usuario: `ana@restaurante.local`
+- Contrasena: `xuva2026`
 
 ## Subir el programa
 
@@ -48,14 +49,6 @@ Si usas Vercel o Netlify desde un repositorio:
 
 - Build command: `npm run build`
 - Publish directory: `dist`
-
-## Roles demo
-
-- Administrador: ve y edita todo.
-- Cocina: ve requisiciones, productos y actividades de Cocina.
-- Salon: ve requisiciones, productos y actividades de Salon.
-
-Solo Administrador puede aprobar, rechazar o marcar requisiciones como entregadas.
 
 ## Datos locales
 
